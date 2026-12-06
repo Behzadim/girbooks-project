@@ -1,0 +1,138 @@
+body {
+  font-family: "Vazirmatn", sans-serif;
+  background-color: #0f1115;
+  color: #f8f9fa;
+  overflow-x: hidden;
+}
+
+:root {
+  --bg-main: #0f1115;
+  --bg-card: #161920;
+  --bg-card-hover: #1d212b;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --accent: #f59e0b;
+  --accent-hover: #d97706;
+  --text-muted-custom: #9ca3af;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Vazirmatn", sans-serif;
+  background-color: var(--bg-main);
+  color: #f3f4f6;
+  overflow-x: hidden;
+}
+
+/* ناوبری شیشه‌ای */
+.custom-navbar {
+  background: rgba(15, 17, 21, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.navbar-nav .nav-link {
+  color: #d1d5db;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--accent);
+}
+
+/* دکمه اصلی نارنجی */
+.btn-accent {
+  background-color: var(--accent);
+  color: #111827;
+  font-weight: 700;
+  border: none;
+  transition: all 0.25s ease;
+}
+
+.btn-accent:hover {
+  background-color: var(--accent-hover);
+  color: #111827;
+  transform: translateY(-2px);
+}
+
+.btn-outline-accent {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.btn-outline-accent:hover {
+  background-color: var(--accent);
+  color: #111827;
+}
+
+/* بخش Hero */
+.hero-section {
+  position: relative;
+  padding-top: 120px;
+  padding-bottom: 70px;
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(245, 158, 11, 0.14),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(59, 130, 246, 0.08),
+      transparent 40%
+    ),
+    var(--bg-main);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: var(--accent);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* کارت‌های استاندارد */
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.surface-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+.text-muted-custom {
+  color: var(--text-muted-custom);
+}
