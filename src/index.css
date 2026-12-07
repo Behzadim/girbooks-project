@@ -136,3 +136,135 @@ body {
 .text-muted-custom {
   color: var(--text-muted-custom);
 }
+/* بخش‌بندی و فاصله‌گذاری ریسپانسیو */
+.section-padding {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.section-alt {
+  background-color: #12151b;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.section-subtitle {
+  color: var(--text-muted-custom);
+  max-width: 680px;
+  line-height: 1.8;
+}
+
+/* بج کد گیربکس (AT / CVT / DCT / AL4) */
+.gearbox-code {
+  font-family: monospace;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--accent);
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  padding: 6px 14px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+/* عدد پس‌زمینه کارت مراحل */
+.step-number {
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(245, 158, 11, 0.18);
+  transition: color 0.25s ease;
+}
+
+.surface-card:hover .step-number {
+  color: rgba(245, 158, 11, 0.45);
+}
+
+/* تنظیمات ویژه موبایل */
+@media (max-width: 767.98px) {
+  .hero-section {
+    padding-top: 96px;
+    padding-bottom: 48px;
+  }
+
+  .section-padding {
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+  }
+
+  .hero-section h1 {
+    font-size: 1.75rem;
+  }
+}
+/* کارت علائم خرابی */
+.symptom-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.symptom-num {
+  font-family: monospace;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.symptom-wa-link {
+  color: #34d399;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.symptom-wa-link:hover {
+  color: #6ee7b7;
+  transform: translateX(-3px);
+}
+
+/* بنر هشدار قرمز-نارنجی */
+.warning-banner {
+  background: linear-gradient(
+    135deg,
+    rgba(220, 38, 38, 0.14),
+    rgba(245, 158, 11, 0.1)
+  );
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 18px;
+}
+
+/* کارت برندهای خودرو در اسلایدر */
+.brand-slide-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+  user-select: none;
+}
+
+.brand-slide-card:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  background-color: var(--bg-card-hover);
+}
