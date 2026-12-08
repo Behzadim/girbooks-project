@@ -3,7 +3,7 @@ import {
     CalendarCheck,
     ShieldCheck,
     SearchCheck,
-    Truck,
+    PackageCheck,
     CheckCircle2,
 } from 'lucide-react';
 import { siteConfig, heroHighlights } from '../data/siteData';
@@ -11,75 +11,72 @@ import { siteConfig, heroHighlights } from '../data/siteData';
 const iconMap = {
     shield: <ShieldCheck size={26} />,
     search: <SearchCheck size={26} />,
-    truck: <Truck size={26} />,
+    package: <PackageCheck size={26} />,
 };
 
 const preCheckSteps = [
-    "بررسی علائم و تست عملکرد خودرو",
-    "دیاگ و بررسی خطاهای ECU و TCU",
-    "بررسی وضعیت روغن، نشتی و فشار",
-    "اعلام دقیق ایراد و هزینه پیش از تعمیر",
+    "تعمیر تخصصی تمامی گیربکس‌های ایرانی و خارجی (AT / CVT / DCT)",
+    "خدمات دوره‌ای تعویض روغن، فیلتر و سردکن گیربکس",
+    "تعمیر تخصصی ساعت گیربکس و شیفتر دنده",
+    "فروش و نصب مستقیم قطعات اورجینال با کمترین هزینه",
 ];
 
 export default function Hero() {
     return (
         <section id="home" className="hero-section">
             <div className="container">
-                <div className="row align-items-center g-5">
-                    {/* ستون متن و فراخوان عمل */}
+                <div className="row align-items-center g-4 g-lg-5">
+                    {/* ستون متن اصلی */}
                     <div className="col-lg-7" data-aos="fade-up">
                         <div className="hero-badge mb-3">
                             <ShieldCheck size={16} />
-                            <span>عیب‌یابی و خودروبر رایگان | {siteConfig.warrantyText}</span>
+                            <span>مشهد، بلوار وکیل‌آباد | {siteConfig.motto}</span>
                         </div>
 
                         <h1 className="display-5 fw-bold text-white lh-base mb-3">
-                            تعمیر تخصصی <span className="text-accent">گیربکس اتوماتیک</span> با تشخیص دقیق و گارانتی
+                            کلینیک تخصصی <span className="text-accent">گیربکس اتومات</span> و فروش قطعات اورجینال
                         </h1>
 
                         <p className="fs-6 text-muted-custom lh-lg mb-4">
-                            اگر گیربکس خودروی شما تقه می‌زند، با تأخیر دنده را درگیر می‌کند، گاز هرز می‌خورد،
-                            صدای غیرعادی دارد یا دچار نشتی روغن شده است، پیش از شدیدتر شدن خرابی به‌صورت
-                            مرحله‌به‌مرحله عیب‌یابی و تعمیر می‌شود.
+                            تعمیر تخصصی تمامی گیربکس‌های ایرانی و خارجی (CVT، DCT، AT و AL4)، سرویس دوره‌ای روغن، فیلتر و سردکن، تعمیر ساعت گیربکس و شیفتر با تشخیص دقیق و کمترین هزینه در مشهد.
                         </p>
 
-                        <div className="d-flex flex-wrap gap-3">
+                        <div className="d-flex flex-column flex-sm-row flex-wrap gap-2 gap-sm-3">
                             <a
                                 href={`tel:${siteConfig.phone}`}
-                                className="btn btn-accent btn-lg px-4 py-3 d-flex align-items-center gap-2"
+                                className="btn btn-accent btn-lg px-4 py-3 d-flex align-items-center justify-content-center gap-2"
                             >
                                 <Phone size={20} />
                                 <span>تماس مستقیم و مشاوره</span>
                             </a>
                             <a
                                 href="#contact"
-                                className="btn btn-outline-light btn-lg px-4 py-3 d-flex align-items-center gap-2"
+                                className="btn btn-outline-light btn-lg px-4 py-3 d-flex align-items-center justify-content-center gap-2"
                             >
                                 <CalendarCheck size={20} />
-                                <span>درخواست پذیرش آنلاین</span>
+                                <span>درخواست پذیرش یا استعلام قطعه</span>
                             </a>
                         </div>
                     </div>
 
-                    {/* ستون کارت عیب‌یابی (الهام‌گرفته از بخش "قبل از باز کردن گیربکس") */}
+                    {/* ستون کارت خلاصه خدمات کلینیک */}
                     <div className="col-lg-5" data-aos="fade-up" data-aos-delay="150">
-                        <div className="surface-card p-4 p-md-5 position-relative">
+                        <div className="surface-card p-3 p-md-4 p-lg-5 position-relative">
                             <span className="badge bg-warning text-dark mb-3 px-3 py-2">
-                                اصل اول ما: بدون باز کردن بی‌مورد
+                                {siteConfig.motto}
                             </span>
                             <h2 className="h4 fw-bold text-white mb-2">
-                                قبل از باز کردن گیربکس، عیب‌یابی مهم است
+                                قبل از باز کردن گیربکس، عیب‌یابی دقیق مهم است
                             </h2>
                             <p className="small text-muted-custom lh-lg mb-4">
-                                یک علامت مثل تقه یا تأخیر می‌تواند علت مکانیکی، هیدرولیکی یا الکترونیکی داشته باشد.
-                                تشخیص درست جلوی تعویض غیرضروری قطعات را می‌گیرد.
+                                تشخیص صحیح ایراد مکانیکی، هیدرولیکی یا الکترونیکی جلوی تعویض غیرضروری قطعات را می‌گیرد و هزینه تعمیر شما را به حداقل می‌رساند.
                             </p>
 
                             <ul className="list-unstyled d-flex flex-column gap-3 mb-0">
                                 {preCheckSteps.map((step, index) => (
-                                    <li key={index} className="d-flex align-items-center gap-2 text-light">
-                                        <CheckCircle2 size={20} className="text-accent flex-shrink-0" />
-                                        <span>{step}</span>
+                                    <li key={index} className="d-flex align-items-start gap-2 small text-light">
+                                        <CheckCircle2 size={19} className="text-accent flex-shrink-0 mt-1" />
+                                        <span className="lh-base">{step}</span>
                                     </li>
                                 ))}
                             </ul>
@@ -87,16 +84,16 @@ export default function Hero() {
                     </div>
                 </div>
 
-                {/* ۳ کارت مزیت اصلی (چرا ما؟) */}
-                <div className="row g-4 mt-4 pt-3">
+                {/* ۳ کارت مزیت اصلی */}
+                <div className="row g-3 g-md-4 mt-4 pt-2">
                     {heroHighlights.map((item, idx) => (
                         <div
                             key={item.id}
-                            className="col-md-4"
+                            className="col-12 col-md-4"
                             data-aos="fade-up"
                             data-aos-delay={idx * 100}
                         >
-                            <div className="surface-card p-4 h-100 d-flex align-items-start gap-3">
+                            <div className="surface-card p-3 p-md-4 h-100 d-flex align-items-start gap-3">
                                 <div className="icon-box">{iconMap[item.icon]}</div>
                                 <div>
                                     <h3 className="h5 fw-bold text-white mb-1">{item.title}</h3>

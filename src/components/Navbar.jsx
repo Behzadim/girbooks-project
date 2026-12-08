@@ -1,73 +1,84 @@
-import { Phone, Wrench, CalendarCheck } from 'lucide-react';
+import { useState } from 'react';
+import { Phone, Wrench, CalendarCheck, Menu, X } from 'lucide-react';
 import { siteConfig } from '../data/siteData';
 
+const navLinks = [
+    { label: 'صفحه نخست', href: '#home' },
+    { label: 'خدمات و قطعات', href: '#services' },
+    { label: 'انواع گیربکس', href: '#gearbox-types' },
+    { label: 'علائم خرابی', href: '#symptoms' },
+    { label: 'سوالات متداول', href: '#faq' },
+    { label: 'تماس با ما', href: '#contact' },
+];
+
 export default function Navbar() {
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    const closeMenu = () => setMenuOpen(false);
+
     return (
-        <nav className="navbar navbar-expand-lg fixed-top custom-navbar py-3">
+        <nav className="navbar navbar-expand-xl fixed-top custom-navbar py-2 py-xl-3">
             <div className="container">
-                {/* لوگو و نام برند */}
-                <a className="navbar-brand d-flex align-items-center gap-2 fw-bold text-white" href="#home">
-                    <span className="icon-box" style={{ width: 40, height: 40 }}>
-                        <Wrench size={20} />
-                    </span>
-                    <div className="d-flex flex-column lh-1">
-                        <span className="fs-5">{siteConfig.brandName}</span>
-                        <small className="text-muted-custom" style={{ fontSize: '0.7rem' }}>
-                            {siteConfig.brandTagline}
-                        </small>
-                    </div>
-                </a>
+                {/* ردیف ثابت لوگو و دکمه همبرگری */}
+                <div className="d-flex align-items-center justify-content-between w-100 w-xl-auto">
+                    <a
+                        className="navbar-brand d-flex align-items-center gap-2 fw-bold text-white m-0"
+                        href="#home"
+                        onClick={closeMenu}
+                    >
+                        <span className="icon-box brand-icon-box">
+                            <Wrench size={19} />
+                        </span>
+                        <div className="d-flex flex-column lh-sm">
+                            <span className="brand-title">{siteConfig.brandName}</span>
+                            <small className="text-muted-custom brand-tagline">
+                                {siteConfig.brandTagline}
+                            </small>
+                        </div>
+                    </a>
 
-                {/* دکمه همبرگری موبایل */}
-                <button
-                    className="navbar-toggler border-secondary"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#mainNav"
-                    aria-controls="mainNav"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation"
-                >
-                    <span className="navbar-toggler-icon"></span>
-                </button>
+                    <button
+                        className="navbar-toggler custom-toggler d-xl-none"
+                        type="button"
+                        onClick={() => setMenuOpen((prev) => !prev)}
+                        aria-expanded={menuOpen}
+                        aria-label="باز و بسته کردن منو"
+                    >
+                        {menuOpen ? <X size={22} /> : <Menu size={22} />}
+                    </button>
+                </div>
 
-                {/* لینک‌های منو */}
-                <div className="collapse navbar-collapse" id="mainNav">
-                    <ul className="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
-                        <li className="nav-item">
-                            <a className="nav-link" href="#home">صفحه نخست</a>
-                        </li>
-                        <li className="nav-item">
-                            <a className="nav-link" href="#gearbox-types">انواع گیربکس</a>
-                        </li>
-                        <li className="nav-item">
-                            <a className="nav-link" href="#process">مراحل تعمیر</a>
-                        </li>
-                        <li className="nav-item">
-                            <a className="nav-link" href="#symptoms">علائم خرابی</a>
-                        </li>
-                        <li className="nav-item">
-                            <a className="nav-link" href="#faq">سوالات متداول</a>
-                        </li>
-                        <li className="nav-item">
-                            <a className="nav-link" href="#contact">تماس با ما</a>
-                        </li>
+                {/* لینک‌ها و دکمه‌های تماس */}
+                <div className={`collapse navbar-collapse ${menuOpen ? 'show mobile-nav-drawer' : ''}`}>
+                    <ul className="navbar-nav mx-auto my-3 my-xl-0 gap-1 gap-xl-2">
+                        {navLinks.map((item) => (
+                            <li className="nav-item" key={item.href}>
+                                <a
+                                    className="nav-link text-nowrap px-2 py-2"
+                                    href={item.href}
+                                    onClick={closeMenu}
+                                >
+                                    {item.label}
+                                </a>
+                            </li>
+                        ))}
                     </ul>
 
-                    {/* دکمه‌های اقدام سریع */}
-                    <div className="d-flex flex-column flex-lg-row gap-2 mt-3 mt-lg-0">
+                    <div className="d-flex flex-column flex-sm-row align-items-stretch align-items-xl-center gap-2 flex-shrink-0 pb-2 pb-xl-0">
                         <a
                             href={`tel:${siteConfig.phone}`}
-                            className="btn btn-outline-accent d-flex align-items-center justify-content-center gap-2 px-3"
+                            className="btn btn-outline-accent btn-sm d-flex align-items-center justify-content-center gap-2 px-3 py-2 text-nowrap"
+                            onClick={closeMenu}
                         >
-                            <Phone size={17} />
+                            <Phone size={16} />
                             <span dir="ltr">{siteConfig.phoneDisplay}</span>
                         </a>
                         <a
                             href="#contact"
-                            className="btn btn-accent d-flex align-items-center justify-content-center gap-2 px-3"
+                            className="btn btn-accent btn-sm d-flex align-items-center justify-content-center gap-2 px-3 py-2 text-nowrap"
+                            onClick={closeMenu}
                         >
-                            <CalendarCheck size={17} />
+                            <CalendarCheck size={16} />
                             <span>پذیرش آنلاین</span>
                         </a>
                     </div>
