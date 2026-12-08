@@ -441,3 +441,276 @@ body {
     padding-bottom: 72px;
   }
 }
+/* اسلایدر تصویری Hero (متن و تبلیغات داخل عکس) */
+.hero-slider-wrapper {
+  padding-top: 74px;
+  background-color: var(--bg-main);
+}
+
+.hero-slide-item {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #141820;
+  overflow: hidden;
+}
+
+/* لایه تیره گرادینت روی عکس برای خوانایی ۱۰۰٪ متن فارسی */
+.hero-slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(11, 13, 17, 0.92) 0%,
+    rgba(11, 13, 17, 0.78) 52%,
+    rgba(11, 13, 17, 0.45) 100%
+  );
+  z-index: 1;
+}
+
+.hero-slide-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.hero-slide-title {
+  font-size: clamp(1.65rem, 3.6vw, 2.85rem);
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+/* دکمه‌های چپ و راست اسلایدر */
+.hero-swiper .swiper-button-next,
+.hero-swiper .swiper-button-prev {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(15, 17, 21, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--accent);
+  backdrop-filter: blur(6px);
+  transition: all 0.25s ease;
+}
+
+.hero-swiper .swiper-button-next::after,
+.hero-swiper .swiper-button-prev::after {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.hero-swiper .swiper-button-next:hover,
+.hero-swiper .swiper-button-prev:hover {
+  background: var(--accent);
+  color: #111827;
+  border-color: var(--accent);
+}
+
+/* نقطه‌های پایین اسلایدر */
+.hero-swiper .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.45);
+  opacity: 1;
+  transition: all 0.25s ease;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  width: 28px;
+  border-radius: 6px;
+  background: var(--accent);
+}
+
+@media (max-width: 767.98px) {
+  .hero-slider-wrapper {
+    padding-top: 66px;
+  }
+
+  .hero-slide-item {
+    min-height: 460px;
+    align-items: flex-end;
+    padding-bottom: 3rem;
+  }
+
+  .hero-slide-overlay {
+    background: linear-gradient(
+      0deg,
+      rgba(11, 13, 17, 0.96) 0%,
+      rgba(11, 13, 17, 0.8) 55%,
+      rgba(11, 13, 17, 0.45) 100%
+    );
+  }
+
+  .hero-swiper .swiper-button-next,
+  .hero-swiper .swiper-button-prev {
+    display: none;
+  }
+}
+/* اسلایدر Hero (پشتیبانی همزمان از بنر مغازه و عکس‌های با متن تبلیغاتی) */
+.hero-slider-wrapper {
+  padding-top: 74px;
+  background-color: var(--bg-main);
+}
+
+/* اسلاید اول: تابلوی رسمی مغازه بدون برش در موبایل و دسکتاپ */
+.hero-banner-slide {
+  background: radial-gradient(
+    circle at top,
+    rgba(245, 158, 11, 0.14),
+    #0c0e12 70%
+  );
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.shop-banner-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  background-color: #0b0c0e;
+}
+
+.shop-banner-img {
+  width: 100%;
+  height: auto;
+  max-height: 430px;
+  object-fit: contain;
+  display: block;
+}
+
+.shop-banner-bar {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+}
+
+/* اسلاید دوم به بعد: عکس کارگاه/قطعات با متن تبلیغاتی داخل تصویر */
+.hero-slide-item {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #141820;
+  overflow: hidden;
+}
+
+.hero-slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(11, 13, 17, 0.94) 0%,
+    rgba(11, 13, 17, 0.82) 55%,
+    rgba(11, 13, 17, 0.48) 100%
+  );
+  z-index: 1;
+}
+
+.hero-slide-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.hero-slide-title {
+  font-size: clamp(1.55rem, 3.4vw, 2.7rem);
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.38;
+}
+
+/* دکمه‌های چپ و راست و نقطه‌های اسلایدر */
+.hero-swiper .swiper-button-next,
+.hero-swiper .swiper-button-prev {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(15, 17, 21, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--accent);
+  backdrop-filter: blur(6px);
+  transition: all 0.25s ease;
+}
+
+.hero-swiper .swiper-button-next::after,
+.hero-swiper .swiper-button-prev::after {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.hero-swiper .swiper-button-next:hover,
+.hero-swiper .swiper-button-prev:hover {
+  background: var(--accent);
+  color: #111827;
+  border-color: var(--accent);
+}
+
+.hero-swiper .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.45);
+  opacity: 1;
+  transition: all 0.25s ease;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  width: 28px;
+  border-radius: 6px;
+  background: var(--accent);
+}
+
+@media (max-width: 767.98px) {
+  .hero-slider-wrapper {
+    padding-top: 64px;
+  }
+
+  .shop-banner-frame {
+    border-radius: 12px;
+  }
+
+  .hero-slide-item {
+    min-height: 450px;
+    align-items: flex-end;
+    padding-bottom: 3rem;
+  }
+
+  .hero-slide-overlay {
+    background: linear-gradient(
+      0deg,
+      rgba(11, 13, 17, 0.96) 0%,
+      rgba(11, 13, 17, 0.84) 58%,
+      rgba(11, 13, 17, 0.45) 100%
+    );
+  }
+
+  .hero-swiper .swiper-button-next,
+  .hero-swiper .swiper-button-prev {
+    display: none;
+  }
+}
+/* لوگوی بنری داخل Navbar */
+.navbar-banner-logo {
+  height: 48px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background-color: #0b0c0e;
+  display: block;
+}
+
+@media (max-width: 575.98px) {
+  .navbar-banner-logo {
+    height: 40px;
+    max-width: 175px;
+  }
+}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Phone, Wrench, CalendarCheck, Menu, X } from 'lucide-react';
+import { Phone, CalendarCheck, Menu, X } from 'lucide-react';
 import { siteConfig } from '../data/siteData';
+import bannerLogo from '../assets/banner.jpg';
 
 const navLinks = [
     { label: 'صفحه نخست', href: '#home' },
@@ -17,24 +18,21 @@ export default function Navbar() {
     const closeMenu = () => setMenuOpen(false);
 
     return (
-        <nav className="navbar navbar-expand-xl fixed-top custom-navbar py-2 py-xl-3">
+        <nav className="navbar navbar-expand-xl fixed-top custom-navbar py-2">
             <div className="container">
-                {/* ردیف ثابت لوگو و دکمه همبرگری */}
+                {/* بنر مغازه (لوگو) و دکمه همبرگری موبایل */}
                 <div className="d-flex align-items-center justify-content-between w-100 w-xl-auto">
                     <a
-                        className="navbar-brand d-flex align-items-center gap-2 fw-bold text-white m-0"
+                        className="navbar-brand d-flex align-items-center m-0 p-0"
                         href="#home"
                         onClick={closeMenu}
+                        aria-label={siteConfig.brandName}
                     >
-                        <span className="icon-box brand-icon-box">
-                            <Wrench size={19} />
-                        </span>
-                        <div className="d-flex flex-column lh-sm">
-                            <span className="brand-title">{siteConfig.brandName}</span>
-                            <small className="text-muted-custom brand-tagline">
-                                {siteConfig.brandTagline}
-                            </small>
-                        </div>
+                        <img
+                            src={bannerLogo}
+                            alt="کلینیک تخصصی گیربکس اتومات احمدی"
+                            className="navbar-banner-logo"
+                        />
                     </a>
 
                     <button

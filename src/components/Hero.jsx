@@ -1,13 +1,13 @@
-// componnent from project 
 import {
     Phone,
     CalendarCheck,
     ShieldCheck,
     SearchCheck,
     PackageCheck,
-    CheckCircle2,
 } from 'lucide-react';
-import { siteConfig, heroHighlights } from '../data/siteData';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, Navigation, Pagination } from 'swiper/modules';
+import { siteConfig, heroHighlights, heroSlides } from '../data/siteData';
 
 const iconMap = {
     shield: <ShieldCheck size={26} />,
@@ -15,78 +15,74 @@ const iconMap = {
     package: <PackageCheck size={26} />,
 };
 
-const preCheckSteps = [
-    "تعمیر تخصصی تمامی گیربکس‌های ایرانی و خارجی (AT / CVT / DCT)",
-    "خدمات دوره‌ای تعویض روغن، فیلتر و سردکن گیربکس",
-    "تعمیر تخصصی ساعت گیربکس و شیفتر دنده",
-    "فروش و نصب مستقیم قطعات اورجینال با کمترین هزینه",
-];
-
 export default function Hero() {
     return (
-        <section id="home" className="hero-section">
-            <div className="container">
-                <div className="row align-items-center g-4 g-lg-5">
-                    {/* ستون متن اصلی */}
-                    <div className="col-lg-7" data-aos="fade-up">
-                        <div className="hero-badge mb-3">
-                            <ShieldCheck size={16} />
-                            <span>مشهد، بلوار وکیل‌آباد | {siteConfig.motto}</span>
+        <section id="home" className="hero-slider-wrapper">
+            <Swiper
+                dir="rtl"
+                modules={[Autoplay, Navigation, Pagination]}
+                loop={true}
+                navigation={true}
+                pagination={{ clickable: true }}
+                autoplay={{
+                    delay: 5500,
+                    disableOnInteraction: false,
+                }}
+                className="hero-swiper"
+            >
+                {heroSlides.map((slide, index) => (
+                    <SwiperSlide key={slide.id}>
+                        <div
+                            className="hero-slide-item py-5"
+                            style={{ backgroundImage: `url(${slide.image})` }}
+                        >
+                            {/* لایه تیره گرادینت برای خوانایی کامل متن روی عکس */}
+                            <div className="hero-slide-overlay" />
+
+                            {/* متن و دکمه‌های تبلیغاتی درون تصویر */}
+                            <div className="container">
+                                <div className="hero-slide-content">
+                                    <div className="hero-badge mb-3">
+                                        <ShieldCheck size={16} />
+                                        <span>{slide.badge}</span>
+                                    </div>
+
+                                    {index === 0 ? (
+                                        <h1 className="hero-slide-title mb-3">{slide.title}</h1>
+                                    ) : (
+                                        <h2 className="hero-slide-title mb-3">{slide.title}</h2>
+                                    )}
+
+                                    <p className="fs-6 text-light opacity-75 lh-lg mb-4">
+                                        {slide.desc}
+                                    </p>
+
+                                    <div className="d-flex flex-column flex-sm-row flex-wrap gap-2 gap-sm-3">
+                                        <a
+                                            href={`tel:${siteConfig.phone}`}
+                                            className="btn btn-accent btn-lg px-4 py-3 d-flex align-items-center justify-content-center gap-2"
+                                        >
+                                            <Phone size={20} />
+                                            <span>{slide.primaryBtnText}</span>
+                                        </a>
+                                        <a
+                                            href={slide.secondaryBtnHref}
+                                            className="btn btn-outline-light btn-lg px-4 py-3 d-flex align-items-center justify-content-center gap-2"
+                                        >
+                                            <CalendarCheck size={20} />
+                                            <span>{slide.secondaryBtnText}</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
+                    </SwiperSlide>
+                ))}
+            </Swiper>
 
-                        <h1 className="display-5 fw-bold text-white lh-base mb-3">
-                            کلینیک تخصصی <span className="text-accent">گیربکس اتومات</span> و فروش قطعات اورجینال
-                        </h1>
-
-                        <p className="fs-6 text-muted-custom lh-lg mb-4">
-                            تعمیر تخصصی تمامی گیربکس‌های ایرانی و خارجی (CVT، DCT، AT و AL4)، سرویس دوره‌ای روغن، فیلتر و سردکن، تعمیر ساعت گیربکس و شیفتر با تشخیص دقیق و کمترین هزینه در مشهد.
-                        </p>
-
-                        <div className="d-flex flex-column flex-sm-row flex-wrap gap-2 gap-sm-3">
-                            <a
-                                href={`tel:${siteConfig.phone}`}
-                                className="btn btn-accent btn-lg px-4 py-3 d-flex align-items-center justify-content-center gap-2"
-                            >
-                                <Phone size={20} />
-                                <span>تماس مستقیم و مشاوره</span>
-                            </a>
-                            <a
-                                href="#contact"
-                                className="btn btn-outline-light btn-lg px-4 py-3 d-flex align-items-center justify-content-center gap-2"
-                            >
-                                <CalendarCheck size={20} />
-                                <span>درخواست پذیرش یا استعلام قطعه</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    {/* ستون کارت خلاصه خدمات کلینیک */}
-                    <div className="col-lg-5" data-aos="fade-up" data-aos-delay="150">
-                        <div className="surface-card p-3 p-md-4 p-lg-5 position-relative">
-                            <span className="badge bg-warning text-dark mb-3 px-3 py-2">
-                                {siteConfig.motto}
-                            </span>
-                            <h2 className="h4 fw-bold text-white mb-2">
-                                قبل از باز کردن گیربکس، عیب‌یابی دقیق مهم است
-                            </h2>
-                            <p className="small text-muted-custom lh-lg mb-4">
-                                تشخیص صحیح ایراد مکانیکی، هیدرولیکی یا الکترونیکی جلوی تعویض غیرضروری قطعات را می‌گیرد و هزینه تعمیر شما را به حداقل می‌رساند.
-                            </p>
-
-                            <ul className="list-unstyled d-flex flex-column gap-3 mb-0">
-                                {preCheckSteps.map((step, index) => (
-                                    <li key={index} className="d-flex align-items-start gap-2 small text-light">
-                                        <CheckCircle2 size={19} className="text-accent flex-shrink-0 mt-1" />
-                                        <span className="lh-base">{step}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                {/* ۳ کارت مزیت اصلی */}
-                <div className="row g-3 g-md-4 mt-4 pt-2">
+            {/* ۳ کارت مزیت اصلی زیر اسلایدر */}
+            <div className="container py-4">
+                <div className="row g-3 g-md-4">
                     {heroHighlights.map((item, idx) => (
                         <div
                             key={item.id}
