@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   CalendarCheck,
   MapPin,
@@ -11,64 +11,77 @@ import {
 } from 'lucide-react';
 import { siteConfig } from '../data/siteData';
 
-const symptomOptions = [
-  "خدمات دوره‌ای (تعویض روغن، فیلتر و سردکن)",
-  "تعمیر تخصصی ساعت گیربکس",
-  "تعمیر تخصصی شیفتر دنده",
-  "استعلام و خرید قطعات اورجینال گیربکس",
-  "تقه زدن هنگام تعویض دنده",
-  "تأخیر در حرکت D یا R / گاز هرز خوردن",
-  "گیر کردن روی یک دنده / روشن شدن چراغ چک",
-  "سایر موارد / نیاز به مشاوره",
+const SYMPTOM_OPTIONS = [
+  'خدمات دوره‌ای (تعویض روغن، فیلتر و سردکن)',
+  'تعمیر تخصصی ساعت گیربکس',
+  'تعمیر تخصصی شیفتر دنده',
+  'استعلام و خرید قطعات اورجینال گیربکس',
+  'تقه زدن هنگام تعویض دنده',
+  'تأخیر در حرکت D یا R / گاز هرز خوردن',
+  'گیر کردن روی یک دنده / روشن شدن چراغ چک',
+  'سایر موارد / نیاز به مشاوره',
 ];
 
+const INITIAL_FORM = {
+  name: '',
+  phone: '',
+  carModel: '',
+  symptom: SYMPTOM_OPTIONS[0],
+  notes: '',
+};
+
+const MAP_PROVIDERS = [
+  { key: 'neshan', label: 'نشان', ariaLabel: 'مسیریابی تا کلینیک در نشان' },
+  { key: 'balad', label: 'بلد', ariaLabel: 'مسیریابی تا کلینیک در بلد' },
+  { key: 'google', label: 'گوگل‌مپ', ariaLabel: 'مسیریابی تا کلینیک در گوگل‌مپ' },
+];
+
+function buildBookingUrl(form, selectedChannel) {
+  const message = [
+    `سلام، درخواست پذیرش / استعلام از سایت ${siteConfig.brandName}:`,
+    `نام: ${form.name.trim()}`,
+    `شماره تماس: ${form.phone.trim()}`,
+    `مدل خودرو: ${form.carModel.trim()}`,
+    `موضوع درخواست: ${form.symptom}`,
+    form.notes.trim() ? `توضیحات: ${form.notes.trim()}` : null,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const encoded = encodeURIComponent(message);
+  return selectedChannel === 'telegram'
+    ? `https://t.me/${siteConfig.telegram}?text=${encoded}`
+    : `https://wa.me/${siteConfig.whatsapp}?text=${encoded}`;
+}
+
 export default function ContactBooking() {
-  const [form, setForm] = useState({
-    name: '',
-    phone: '',
-    carModel: '',
-    symptom: symptomOptions[0],
-    notes: '',
-  });
-  const [channel, setChannel] = useState('whatsapp');
+  const [form, setForm] = useState(INITIAL_FORM);
   const [submittedChannel, setSubmittedChannel] = useState(null);
+  const channelRef = useRef('whatsapp');
 
   const handleChange = (e) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const message = [
-      `سلام، درخواست پذیرش / استعلام از سایت ${siteConfig.brandName}:`,
-      `نام: ${form.name}`,
-      `شماره تماس: ${form.phone}`,
-      `مدل خودرو: ${form.carModel}`,
-      `موضوع درخواست: ${form.symptom}`,
-      form.notes ? `توضیحات: ${form.notes}` : null,
-    ]
-      .filter(Boolean)
-      .join('\n');
-
-    const encoded = encodeURIComponent(message);
-    const url =
-      channel === 'telegram'
-        ? `https://t.me/${siteConfig.telegram}?text=${encoded}`
-        : `https://wa.me/${siteConfig.whatsapp}?text=${encoded}`;
+    const selectedChannel = e.nativeEvent?.submitter?.value || channelRef.current;
+    const url = buildBookingUrl(form, selectedChannel);
 
     window.open(url, '_blank', 'noopener,noreferrer');
-    setSubmittedChannel(channel);
+    setSubmittedChannel(selectedChannel);
   };
 
   return (
-    <section id="contact" className="section-padding">
+    <section id="contact" aria-labelledby="contact-heading" className="section-padding">
       <div className="container">
         <div className="text-center mb-5" data-aos="fade-up">
           <span className="hero-badge mb-3">
-            <CalendarCheck size={16} />
+            <CalendarCheck size={16} aria-hidden="true" />
             <span>نوبت‌دهی سریع و استعلام قطعات</span>
           </span>
-          <h2 className="section-title mb-3">
+          <h2 id="contact-heading" className="section-title mb-3">
             پذیرش آنلاین و <span className="text-accent">تماس با ما</span>
           </h2>
           <p className="section-subtitle mx-auto mb-0">
@@ -93,6 +106,7 @@ export default function ContactBooking() {
                     id="name"
                     name="name"
                     type="text"
+                    autoComplete="name"
                     required
                     value={form.name}
                     onChange={handleChange}
@@ -109,6 +123,8 @@ export default function ContactBooking() {
                     id="phone"
                     name="phone"
                     type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
                     dir="ltr"
                     required
                     value={form.phone}
@@ -145,7 +161,7 @@ export default function ContactBooking() {
                     onChange={handleChange}
                     className="form-select custom-input"
                   >
-                    {symptomOptions.map((opt) => (
+                    {SYMPTOM_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
                         {opt}
                       </option>
@@ -160,7 +176,7 @@ export default function ContactBooking() {
                   <textarea
                     id="notes"
                     name="notes"
-                    rows="3"
+                    rows={3}
                     value={form.notes}
                     onChange={handleChange}
                     className="form-control custom-input"
@@ -171,10 +187,13 @@ export default function ContactBooking() {
                 <div className="col-6 pt-2">
                   <button
                     type="submit"
-                    onClick={() => setChannel('whatsapp')}
+                    value="whatsapp"
+                    onClick={() => {
+                      channelRef.current = 'whatsapp';
+                    }}
                     className="btn btn-success fw-bold w-100 py-3 px-2 d-flex align-items-center justify-content-center gap-2"
                   >
-                    <MessageCircle size={18} />
+                    <MessageCircle size={18} aria-hidden="true" />
                     <span>ارسال در واتساپ</span>
                   </button>
                 </div>
@@ -182,18 +201,21 @@ export default function ContactBooking() {
                 <div className="col-6 pt-2">
                   <button
                     type="submit"
-                    onClick={() => setChannel('telegram')}
+                    value="telegram"
+                    onClick={() => {
+                      channelRef.current = 'telegram';
+                    }}
                     className="btn btn-telegram w-100 py-3 px-2 d-flex align-items-center justify-content-center gap-2"
                   >
-                    <Send size={17} />
+                    <Send size={17} aria-hidden="true" />
                     <span>ارسال در تلگرام</span>
                   </button>
                 </div>
 
                 {submittedChannel && (
-                  <div className="col-12">
+                  <div className="col-12" role="status" aria-live="polite">
                     <div className="alert alert-success bg-success bg-opacity-10 border-success border-opacity-25 text-success small d-flex align-items-center gap-2 mb-0 py-2">
-                      <CheckCircle2 size={18} className="flex-shrink-0" />
+                      <CheckCircle2 size={18} className="flex-shrink-0" aria-hidden="true" />
                       <span>
                         پیام شما آماده شد. در صفحه{' '}
                         {submittedChannel === 'telegram' ? 'تلگرام' : 'واتساپ'} دکمه ارسال را بزنید یا مستقیم تماس بگیرید.
@@ -211,7 +233,7 @@ export default function ContactBooking() {
                 <h3 className="h4 fw-bold text-white mb-0">اطلاعات تماس و مسیر دسترسی</h3>
 
                 <div className="d-flex align-items-start gap-3">
-                  <div className="icon-box">
+                  <div className="icon-box" aria-hidden="true">
                     <Phone size={22} />
                   </div>
                   <div>
@@ -236,17 +258,19 @@ export default function ContactBooking() {
                 </div>
 
                 <div className="d-flex align-items-start gap-3">
-                  <div className="icon-box">
+                  <div className="icon-box" aria-hidden="true">
                     <MapPin size={22} />
                   </div>
                   <div>
                     <div className="small text-muted-custom mb-1">آدرس کلینیک</div>
-                    <p className="text-light mb-0 lh-base">{siteConfig.address}</p>
+                    <address className="text-light mb-0 lh-base fst-normal">
+                      {siteConfig.address}
+                    </address>
                   </div>
                 </div>
 
                 <div className="d-flex align-items-start gap-3">
-                  <div className="icon-box">
+                  <div className="icon-box" aria-hidden="true">
                     <Clock size={22} />
                   </div>
                   <div>
@@ -258,41 +282,24 @@ export default function ContactBooking() {
 
               <div className="pt-3 border-top border-secondary border-opacity-25">
                 <div className="d-flex align-items-center gap-2 small text-white fw-bold mb-3">
-                  <Navigation size={16} className="text-accent" />
+                  <Navigation size={16} className="text-accent" aria-hidden="true" />
                   <span>مسیریابی مستقیم تا درب مجموعه:</span>
                 </div>
 
                 <div className="row g-2">
-                  <div className="col-4">
-                    <a
-                      href={siteConfig.maps.neshan}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn btn-outline-light btn-sm w-100 py-2"
-                    >
-                      نشان
-                    </a>
-                  </div>
-                  <div className="col-4">
-                    <a
-                      href={siteConfig.maps.balad}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn btn-outline-light btn-sm w-100 py-2"
-                    >
-                      بلد
-                    </a>
-                  </div>
-                  <div className="col-4">
-                    <a
-                      href={siteConfig.maps.google}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn btn-outline-light btn-sm w-100 py-2"
-                    >
-                      گوگل‌مپ
-                    </a>
-                  </div>
+                  {MAP_PROVIDERS.map((provider) => (
+                    <div className="col-4" key={provider.key}>
+                      <a
+                        href={siteConfig.maps[provider.key]}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={provider.ariaLabel}
+                        className="btn btn-outline-light btn-sm w-100 py-2"
+                      >
+                        {provider.label}
+                      </a>
+                    </div>
+                  ))}
                 </div>
 
                 <div className="row g-2 mt-2">
@@ -300,10 +307,11 @@ export default function ContactBooking() {
                     <a
                       href={`https://wa.me/${siteConfig.whatsapp}`}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
+                      aria-label="گفت‌وگو در واتساپ"
                       className="btn btn-success w-100 py-2 d-flex align-items-center justify-content-center gap-2 fw-bold"
                     >
-                      <MessageCircle size={17} />
+                      <MessageCircle size={17} aria-hidden="true" />
                       <span>واتساپ</span>
                     </a>
                   </div>
@@ -311,10 +319,11 @@ export default function ContactBooking() {
                     <a
                       href={`https://t.me/${siteConfig.telegram}`}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
+                      aria-label="گفت‌وگو در تلگرام"
                       className="btn btn-telegram w-100 py-2 d-flex align-items-center justify-content-center gap-2"
                     >
-                      <Send size={16} />
+                      <Send size={16} aria-hidden="true" />
                       <span>تلگرام</span>
                     </a>
                   </div>

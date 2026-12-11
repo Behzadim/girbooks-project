@@ -1,10 +1,3 @@
-body {
-  font-family: "Vazirmatn", sans-serif;
-  background-color: #0f1115;
-  color: #f8f9fa;
-  overflow-x: hidden;
-}
-
 :root {
   --bg-main: #0f1115;
   --bg-card: #161920;
@@ -26,7 +19,15 @@ body {
   overflow-x: hidden;
 }
 
-/* ناوبری شیشه‌ای */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+.lh-1 {
+  line-height: 2 !important;
+}
+
+/* ================= ناوبری (Navbar) ================= */
 .custom-navbar {
   background: rgba(15, 17, 21, 0.94);
   backdrop-filter: blur(12px);
@@ -45,7 +46,18 @@ body {
   color: var(--accent);
 }
 
-/* دکمه اصلی نارنجی */
+.navbar-banner-logo {
+  height: 48px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background-color: #0b0c0e;
+  display: block;
+}
+
+/* ================= دکمه‌ها و رنگ‌ها ================= */
 .btn-accent {
   background-color: var(--accent);
   color: #111827;
@@ -72,18 +84,71 @@ body {
   color: #111827;
 }
 
-/* بخش Hero */
+.btn-telegram {
+  background-color: #229ed9;
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  transition: all 0.25s ease;
+}
+
+.btn-telegram:hover {
+  background-color: #1b88bd;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn-outline-telegram {
+  border: 1px solid #229ed9;
+  color: #38bdf8;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.btn-outline-telegram:hover {
+  background-color: #229ed9;
+  color: #ffffff;
+}
+
+.btn-instagram,
+.floating-btn-ig {
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-instagram:hover,
+.floating-btn-ig:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+.text-muted-custom {
+  color: var(--text-muted-custom);
+}
+
+/* ================= بخش Hero و اسلایدر ================= */
 .hero-section {
   position: relative;
   padding-top: 120px;
   padding-bottom: 70px;
   background:
-    radial-gradient(circle at 15% 20%,
-      rgba(245, 158, 11, 0.14),
-      transparent 45%),
-    radial-gradient(circle at 85% 80%,
-      rgba(59, 130, 246, 0.08),
-      transparent 40%),
+    radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.14), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.08), transparent 40%),
     var(--bg-main);
 }
 
@@ -100,464 +165,13 @@ body {
   font-weight: 600;
 }
 
-/* کارت‌های استاندارد */
-.surface-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease;
-}
-
-.surface-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(245, 158, 11, 0.4);
-}
-
-.icon-box {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  background: rgba(245, 158, 11, 0.12);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.text-accent {
-  color: var(--accent) !important;
-}
-
-.text-muted-custom {
-  color: var(--text-muted-custom);
-}
-
-/* بخش‌بندی و فاصله‌گذاری ریسپانسیو */
-.section-padding {
-  padding-top: 4.5rem;
-  padding-bottom: 4.5rem;
-}
-
-.section-alt {
-  background-color: #12151b;
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.section-title {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-  font-weight: 800;
-  color: #ffffff;
-}
-
-.section-subtitle {
-  color: var(--text-muted-custom);
-  max-width: 680px;
-  line-height: 1.8;
-}
-
-/* بج کد گیربکس (AT / CVT / DCT / AL4) */
-.gearbox-code {
-  font-family: monospace;
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: var(--accent);
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.25);
-  padding: 6px 14px;
-  border-radius: 10px;
-  display: inline-block;
-}
-
-/* عدد پس‌زمینه کارت مراحل */
-.step-number {
-  font-size: 2.2rem;
-  font-weight: 900;
-  line-height: 1;
-  color: rgba(245, 158, 11, 0.18);
-  transition: color 0.25s ease;
-}
-
-.surface-card:hover .step-number {
-  color: rgba(245, 158, 11, 0.45);
-}
-
-/* تنظیمات ویژه موبایل */
-@media (max-width: 767.98px) {
-  .hero-section {
-    padding-top: 96px;
-    padding-bottom: 48px;
-  }
-
-  .section-padding {
-    padding-top: 3.25rem;
-    padding-bottom: 3.25rem;
-  }
-
-  .hero-section h1 {
-    font-size: 1.75rem;
-  }
-}
-
-/* کارت علائم خرابی */
-.symptom-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.symptom-num {
-  font-family: monospace;
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--accent);
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.25);
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.symptom-wa-link {
-  color: #34d399;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-
-.symptom-wa-link:hover {
-  color: #6ee7b7;
-  transform: translateX(-3px);
-}
-
-/* بنر هشدار قرمز-نارنجی */
-.warning-banner {
-  background: linear-gradient(135deg,
-      rgba(220, 38, 38, 0.14),
-      rgba(245, 158, 11, 0.1));
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  border-radius: 18px;
-}
-
-/* کارت برندهای خودرو در اسلایدر */
-.brand-slide-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 1.25rem 1rem;
-  text-align: center;
-  transition:
-    border-color 0.25s ease,
-    background-color 0.25s ease;
-  user-select: none;
-}
-
-.brand-slide-card:hover {
-  border-color: rgba(245, 158, 11, 0.45);
-  background-color: var(--bg-card-hover);
-}
-
-/* بخش سوالات متداول (FAQ) */
-.faq-sticky-box {
-  position: sticky;
-  top: 100px;
-}
-
-.faq-item {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  overflow: hidden;
-  transition:
-    border-color 0.25s ease,
-    background-color 0.25s ease;
-}
-
-.faq-item.active {
-  border-color: rgba(245, 158, 11, 0.45);
-  background-color: var(--bg-card-hover);
-}
-
-.faq-trigger {
-  width: 100%;
-  background: transparent;
-  border: none;
-  color: #ffffff;
-  text-align: right;
-  padding: 1.15rem 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  font-weight: 700;
-  font-size: 1rem;
-  cursor: pointer;
-}
-
-.faq-trigger:hover {
-  color: var(--accent);
-}
-
-.faq-chevron {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition:
-    transform 0.25s ease,
-    background-color 0.25s ease;
-}
-
-.faq-item.active .faq-chevron {
-  transform: rotate(180deg);
-  background: rgba(245, 158, 11, 0.16);
-}
-
-.faq-answer {
-  padding: 0 1.25rem 1.25rem;
-  color: var(--text-muted-custom);
-  font-size: 0.92rem;
-  line-height: 1.9;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  padding-top: 0.95rem;
-}
-
-@media (max-width: 991.98px) {
-  .faq-sticky-box {
-    position: static;
-  }
-}
-
-@media (max-width: 575.98px) {
-  .faq-trigger {
-    padding: 1rem;
-    font-size: 0.94rem;
-  }
-
-  .faq-answer {
-    padding: 0.85rem 1rem 1rem;
-    font-size: 0.88rem;
-  }
-}
-
-/* فرم پذیرش آنلاین */
-.custom-input {
-  background-color: #0f1115 !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  color: #f3f4f6 !important;
-  border-radius: 10px;
-  padding: 0.72rem 0.95rem;
-  font-size: 0.92rem;
-}
-
-.custom-input:focus {
-  border-color: var(--accent) !important;
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15) !important;
-}
-
-.custom-input::placeholder {
-  color: #6b7280;
-}
-
-/* فوتر */
-.site-footer {
-  background-color: #0b0d10;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.footer-link {
-  color: var(--text-muted-custom);
-  text-decoration: none;
-  font-size: 0.9rem;
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-  display: inline-block;
-}
-
-.footer-link:hover {
-  color: var(--accent);
-  transform: translateX(-3px);
-}
-
-/* دکمه شناور واتساپ در دسکتاپ */
-.floating-wa-desktop {
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  z-index: 1030;
-  background-color: #10b981;
-  color: #ffffff;
-  border-radius: 50px;
-  padding: 12px 20px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  text-decoration: none;
-  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
-  transition:
-    transform 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.floating-wa-desktop:hover {
-  background-color: #059669;
-  color: #ffffff;
-  transform: translateY(-3px);
-}
-
-/* نوار تماس سریع پایین صفحه مخصوص موبایل */
-.mobile-sticky-bar {
-  position: fixed;
-  bottom: 0;
-  right: 0;
-  left: 0;
-  z-index: 1040;
-  background: rgba(15, 17, 21, 0.96);
-  backdrop-filter: blur(12px);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 10px 12px;
-}
-
-/* جلوگیری از رفتن محتوای فوتر زیر نوار تماس موبایل */
-@media (max-width: 991.98px) {
-  body {
-    padding-bottom: 72px;
-  }
-}
-
-/* اسلایدر تصویری Hero (متن و تبلیغات داخل عکس) */
 .hero-slider-wrapper {
   padding-top: 74px;
   background-color: var(--bg-main);
 }
 
-.hero-slide-item {
-  position: relative;
-  min-height: 540px;
-  display: flex;
-  align-items: center;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-color: #141820;
-  overflow: hidden;
-}
-
-/* لایه تیره گرادینت روی عکس برای خوانایی ۱۰۰٪ متن فارسی */
-.hero-slide-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(270deg,
-      rgba(11, 13, 17, 0.92) 0%,
-      rgba(11, 13, 17, 0.78) 52%,
-      rgba(11, 13, 17, 0.45) 100%);
-  z-index: 1;
-}
-
-.hero-slide-content {
-  position: relative;
-  z-index: 2;
-  max-width: 680px;
-}
-
-.hero-slide-title {
-  font-size: clamp(1.65rem, 3.6vw, 2.85rem);
-  font-weight: 900;
-  color: #ffffff;
-  line-height: 1.35;
-}
-
-/* دکمه‌های چپ و راست اسلایدر */
-.hero-swiper .swiper-button-next,
-.hero-swiper .swiper-button-prev {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(15, 17, 21, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: var(--accent);
-  backdrop-filter: blur(6px);
-  transition: all 0.25s ease;
-}
-
-.hero-swiper .swiper-button-next::after,
-.hero-swiper .swiper-button-prev::after {
-  font-size: 16px;
-  font-weight: 900;
-}
-
-.hero-swiper .swiper-button-next:hover,
-.hero-swiper .swiper-button-prev:hover {
-  background: var(--accent);
-  color: #111827;
-  border-color: var(--accent);
-}
-
-/* نقطه‌های پایین اسلایدر */
-.hero-swiper .swiper-pagination-bullet {
-  width: 10px;
-  height: 10px;
-  background: rgba(255, 255, 255, 0.45);
-  opacity: 1;
-  transition: all 0.25s ease;
-}
-
-.hero-swiper .swiper-pagination-bullet-active {
-  width: 28px;
-  border-radius: 6px;
-  background: var(--accent);
-}
-
-@media (max-width: 767.98px) {
-  .hero-slider-wrapper {
-    padding-top: 66px;
-  }
-
-  .hero-slide-item {
-    min-height: 460px;
-    align-items: flex-end;
-    padding-bottom: 3rem;
-  }
-
-  .hero-slide-overlay {
-    background: linear-gradient(0deg,
-        rgba(11, 13, 17, 0.96) 0%,
-        rgba(11, 13, 17, 0.8) 55%,
-        rgba(11, 13, 17, 0.45) 100%);
-  }
-
-  .hero-swiper .swiper-button-next,
-  .hero-swiper .swiper-button-prev {
-    display: none;
-  }
-}
-
-/* اسلایدر Hero (پشتیبانی همزمان از بنر مغازه و عکس‌های با متن تبلیغاتی) */
-.hero-slider-wrapper {
-  padding-top: 74px;
-  background-color: var(--bg-main);
-}
-
-/* اسلاید اول: تابلوی رسمی مغازه بدون برش در موبایل و دسکتاپ */
 .hero-banner-slide {
-  background: radial-gradient(circle at top,
-      rgba(245, 158, 11, 0.14),
-      #0c0e12 70%);
+  background: radial-gradient(circle at top, rgba(245, 158, 11, 0.14), #0c0e12 70%);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -583,7 +197,6 @@ body {
   border-radius: 14px;
 }
 
-/* اسلاید دوم به بعد: عکس کارگاه/قطعات با متن تبلیغاتی داخل تصویر */
 .hero-slide-item {
   position: relative;
   min-height: 540px;
@@ -599,10 +212,12 @@ body {
 .hero-slide-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(270deg,
-      rgba(11, 13, 17, 0.94) 0%,
-      rgba(11, 13, 17, 0.82) 55%,
-      rgba(11, 13, 17, 0.48) 100%);
+  background: linear-gradient(
+    270deg,
+    rgba(11, 13, 17, 0.94) 0%,
+    rgba(11, 13, 17, 0.82) 55%,
+    rgba(11, 13, 17, 0.48) 100%
+  );
   z-index: 1;
 }
 
@@ -619,7 +234,6 @@ body {
   line-height: 1.38;
 }
 
-/* دکمه‌های چپ و راست و نقطه‌های اسلایدر */
 .hero-swiper .swiper-button-next,
 .hero-swiper .swiper-button-prev {
   width: 44px;
@@ -659,173 +273,112 @@ body {
   background: var(--accent);
 }
 
-@media (max-width: 767.98px) {
-  .hero-slider-wrapper {
-    padding-top: 64px;
-  }
-
-  .shop-banner-frame {
-    border-radius: 12px;
-  }
-
-  .hero-slide-item {
-    min-height: 450px;
-    align-items: flex-end;
-    padding-bottom: 3rem;
-  }
-
-  .hero-slide-overlay {
-    background: linear-gradient(0deg,
-        rgba(11, 13, 17, 0.96) 0%,
-        rgba(11, 13, 17, 0.84) 58%,
-        rgba(11, 13, 17, 0.45) 100%);
-  }
-
-  .hero-swiper .swiper-button-next,
-  .hero-swiper .swiper-button-prev {
-    display: none;
-  }
+/* ================= بخش‌بندی‌ها و کارت‌ها ================= */
+.section-padding {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
 }
 
-/* لوگوی بنری داخل Navbar */
-.navbar-banner-logo {
-  height: 48px;
-  width: auto;
-  max-width: 220px;
-  object-fit: contain;
-  border-radius: 8px;
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  background-color: #0b0c0e;
-  display: block;
+.section-alt {
+  background-color: #12151b;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-@media (max-width: 575.98px) {
-  .navbar-banner-logo {
-    height: 40px;
-    max-width: 175px;
-  }
-}
-
-/* رنگ و دکمه اختصاصی تلگرام */
-.btn-telegram {
-  background-color: #229ed9;
-  color: #ffffff;
-  font-weight: 700;
-  border: none;
-  transition: all 0.25s ease;
-}
-
-.btn-telegram:hover {
-  background-color: #1b88bd;
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-.btn-outline-telegram {
-  border: 1px solid #229ed9;
-  color: #38bdf8;
-  font-weight: 600;
-  transition: all 0.25s ease;
-}
-
-.btn-outline-telegram:hover {
-  background-color: #229ed9;
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 800;
   color: #ffffff;
 }
 
-.symptom-tg-link {
-  color: #38bdf8;
+.section-subtitle {
+  color: var(--text-muted-custom);
+  max-width: 680px;
+  line-height: 1.8;
+}
+
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.surface-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gearbox-code {
+  font-family: monospace;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--accent);
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  padding: 6px 14px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+.step-number {
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(245, 158, 11, 0.18);
+  transition: color 0.25s ease;
+}
+
+.surface-card:hover .step-number {
+  color: rgba(245, 158, 11, 0.45);
+}
+
+/* ================= علائم خرابی، هشدار و برندها ================= */
+.symptom-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.symptom-num {
+  font-family: monospace;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.symptom-wa-link {
+  color: #34d399;
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.symptom-tg-link:hover {
-  color: #7dd3fc;
+.symptom-wa-link:hover {
+  color: #6ee7b7;
   transform: translateX(-3px);
-}
-
-/* گروه دکمه‌های شناور واتساپ و تلگرام روی دسکتاپ */
-.floating-contact-desktop {
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  z-index: 1030;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.floating-btn-wa,
-.floating-btn-tg {
-  color: #ffffff;
-  border-radius: 50px;
-  padding: 10px 18px;
-  font-weight: 700;
-  font-size: 0.88rem;
-  text-decoration: none;
-  transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.floating-btn-wa {
-  background-color: #10b981;
-  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
-}
-
-.floating-btn-tg {
-  background-color: #229ed9;
-  box-shadow: 0 8px 22px rgba(34, 158, 217, 0.35);
-}
-
-.floating-btn-wa:hover,
-.floating-btn-tg:hover {
-  color: #ffffff;
-  transform: translateY(-2px);
-  filter: brightness(1.08);
-}
-
-/* سایز جمع‌وجور دکمه‌های نوار پایین موبایل برای ۳ ستون */
-.mobile-sticky-btn {
-  font-size: 0.82rem;
-  padding-top: 0.55rem;
-  padding-bottom: 0.55rem;
-}
-
-/* جلوگیری از رفتن تیتر بخش‌ها زیر منوی ثابت بالای صفحه */
-section[id] {
-  scroll-margin-top: 84px;
-}
-
-@media (max-width: 767.98px) {
-  section[id] {
-    scroll-margin-top: 72px;
-  }
-}/* استایل تلگرام کنار واتساپ */
-.btn-telegram {
-  background-color: #229ed9;
-  color: #ffffff;
-  font-weight: 700;
-  border: none;
-  transition: all 0.25s ease;
-}
-
-.btn-telegram:hover {
-  background-color: #1b88bd;
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-.btn-outline-telegram {
-  border: 1px solid #229ed9;
-  color: #38bdf8;
-  font-weight: 600;
-  transition: all 0.25s ease;
-}
-
-.btn-outline-telegram:hover {
-  background-color: #229ed9;
-  color: #ffffff;
 }
 
 .symptom-tg-link {
@@ -841,7 +394,130 @@ section[id] {
   transform: translateX(-3px);
 }
 
-/* دکمه‌های شناور واتساپ و تلگرام بغل هم در دسکتاپ */
+.warning-banner {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.14), rgba(245, 158, 11, 0.1));
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 18px;
+}
+
+.brand-slide-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+  user-select: none;
+}
+
+.brand-slide-card:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  background-color: var(--bg-card-hover);
+}
+
+/* ================= سوالات متداول (FAQ) ================= */
+.faq-sticky-box {
+  position: sticky;
+  top: 100px;
+}
+
+.faq-item {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.faq-item.active {
+  border-color: rgba(245, 158, 11, 0.45);
+  background-color: var(--bg-card-hover);
+}
+
+.faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  text-align: right;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.faq-trigger:hover {
+  color: var(--accent);
+}
+
+.faq-chevron {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.faq-item.active .faq-chevron {
+  transform: rotate(180deg);
+  background: rgba(245, 158, 11, 0.16);
+}
+
+.faq-answer {
+  padding: 0.95rem 1.25rem 1.25rem;
+  color: var(--text-muted-custom);
+  font-size: 0.92rem;
+  line-height: 1.9;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ================= فرم پذیرش و فوتر ================= */
+.custom-input {
+  background-color: #0f1115 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #f3f4f6 !important;
+  border-radius: 10px;
+  padding: 0.72rem 0.95rem;
+  font-size: 0.92rem;
+}
+
+.custom-input:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15) !important;
+}
+
+.custom-input::placeholder {
+  color: #6b7280;
+}
+
+.site-footer {
+  background-color: #0b0d10;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-link {
+  color: var(--text-muted-custom);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.footer-link:hover {
+  color: var(--accent);
+  transform: translateX(-3px);
+}
+
+/* ================= دکمه‌های شناور و نوار موبایل ================= */
 .floating-contact-desktop {
   position: fixed;
   bottom: 24px;
@@ -854,7 +530,8 @@ section[id] {
 }
 
 .floating-btn-wa,
-.floating-btn-tg {
+.floating-btn-tg,
+.floating-btn-ig {
   color: #ffffff;
   border-radius: 50px;
   padding: 11px 18px;
@@ -874,6 +551,10 @@ section[id] {
   box-shadow: 0 8px 22px rgba(34, 158, 217, 0.35);
 }
 
+.floating-btn-ig {
+  box-shadow: 0 8px 22px rgba(220, 39, 67, 0.35);
+}
+
 .floating-btn-wa:hover,
 .floating-btn-tg:hover {
   color: #ffffff;
@@ -881,8 +562,96 @@ section[id] {
   filter: brightness(1.08);
 }
 
+.mobile-sticky-bar {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 1040;
+  background: rgba(15, 17, 21, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 12px;
+}
+
 .mobile-sticky-btn {
-  font-size: 0.82rem;
-  padding-top: 0.55rem;
-  padding-bottom: 0.55rem;
+  font-size: 0.74rem;
+  padding: 0.48rem 0.25rem;
+  line-height: 1.2;
+}
+
+/* ================= ریسپانسیو ================= */
+@media (max-width: 991.98px) {
+  body {
+    padding-bottom: 72px;
+  }
+
+  .faq-sticky-box {
+    position: static;
+  }
+}
+
+@media (max-width: 767.98px) {
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+
+  .hero-section {
+    padding-top: 96px;
+    padding-bottom: 48px;
+  }
+
+  .hero-section h1 {
+    font-size: 1.75rem;
+  }
+
+  .section-padding {
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+  }
+
+  .hero-slider-wrapper {
+    padding-top: 64px;
+  }
+
+  .shop-banner-frame {
+    border-radius: 12px;
+  }
+
+  .hero-slide-item {
+    min-height: 450px;
+    align-items: flex-end;
+    padding-bottom: 3rem;
+  }
+
+  .hero-slide-overlay {
+    background: linear-gradient(
+      0deg,
+      rgba(11, 13, 17, 0.96) 0%,
+      rgba(11, 13, 17, 0.84) 58%,
+      rgba(11, 13, 17, 0.45) 100%
+    );
+  }
+
+  .hero-swiper .swiper-button-next,
+  .hero-swiper .swiper-button-prev {
+    display: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .navbar-banner-logo {
+    height: 40px;
+    max-width: 175px;
+  }
+
+  .faq-trigger {
+    padding: 1rem;
+    font-size: 0.94rem;
+  }
+
+  .faq-answer {
+    padding: 0.85rem 1rem 1rem;
+    font-size: 0.88rem;
+  }
 }
